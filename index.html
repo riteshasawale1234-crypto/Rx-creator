@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prescription Builder – SAMPLE ONLY</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Dancing+Script:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg: #0f1117;
+  --surface: #181c27;
+  --surface2: #1e2334;
+  --border: #2a3148;
+  --border2: #3a4568;
+  --accent: #4f8ef7;
+  --accent2: #7eb3ff;
+  --accent-glow: rgba(79,142,247,0.18);
+  --text: #e8edf8;
+  --text2: #8892aa;
+  --text3: #5a6480;
+  --red: #e05555;
+  --green: #3ec97a;
+  --ink: #1a1a5e;
+  --ink2: #0d0d40;
+  --paper: #fdfcf8;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── TOPBAR ─── */
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  backdrop-filter: blur(10px);
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar-icon {
+  width: 30px; height: 30px;
+  background: linear-gradient(135deg, var(--accent), #a78bfa);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+}
+
+.topbar-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.2px;
+}
+
+.topbar-badge {
+  font-size: 9px;
+  background: rgba(224,85,85,0.18);
+  color: var(--red);
+  border: 1px solid rgba(224,85,85,0.35);
+  padding: 2px 7px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-left: 8px;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn {
+  padding: 7px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.18s;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 0.3px;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--text2);
+}
+.btn-ghost:hover { background: var(--surface2); color: var(--text); border-color: var(--accent); }
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 2px 12px rgba(79,142,247,0.3);
+}
+.btn-primary:hover { background: #6aa3ff; box-shadow: 0 4px 18px rgba(79,142,247,0.45); transform: translateY(-1px); }
+
+/* ─── MAIN LAYOUT ─── */
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ─── EDITOR AREA ─── */
+.editor-area {
+  background: var(--surface);
+  border-bottom: 2px solid var(--border);
+  padding: 20px 28px 24px;
+}
+
+.editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.editor-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-pill {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--accent-glow);
+  color: var(--accent2);
+  border: 1px solid rgba(79,142,247,0.25);
+}
+
+.editor-hint {
+  font-size: 11px;
+  color: var(--text3);
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0;
+}
+
+.tab {
+  padding: 8px 16px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text3);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.15s;
+  border-radius: 6px 6px 0 0;
+  letter-spacing: 0.2px;
+}
+
+.tab:hover { color: var(--text2); background: rgba(255,255,255,0.03); }
+.tab.active { color: var(--accent2); border-bottom-color: var(--accent); }
+
+/* Tab panels */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Fields grid */
+.fields-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px 16px;
+}
+
+.fields-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.fields-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.field-span2 { grid-column: span 2; }
+.field-span3 { grid-column: span 3; }
+.field-span4 { grid-column: span 4; }
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+
+.field input, .field textarea {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 8px 12px;
+  font-size: 13px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  resize: none;
+  line-height: 1.5;
+}
+
+.field input:focus, .field textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.field input::placeholder, .field textarea::placeholder {
+  color: var(--text3);
+  font-size: 12px;
+}
+
+/* Medicine cards row */
+.meds-row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border2) transparent;
+}
+
+.med-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  min-width: 230px;
+  max-width: 230px;
+  flex-shrink: 0;
+  position: relative;
+  transition: border-color 0.15s;
+}
+
+.med-card:hover { border-color: var(--border2); }
+
+.med-card-num {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.remove-btn {
+  width: 18px; height: 18px;
+  background: rgba(224,85,85,0.15);
+  border: none;
+  border-radius: 50%;
+  color: var(--red);
+  font-size: 13px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s;
+  line-height: 1;
+  padding: 0;
+  font-weight: bold;
+}
+.remove-btn:hover { background: rgba(224,85,85,0.3); }
+
+.med-card .field { margin-bottom: 8px; }
+.med-card .field:last-child { margin-bottom: 0; }
+.med-card .field label { font-size: 9px; }
+.med-card .field input {
+  font-size: 12px;
+  padding: 6px 10px;
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.add-med-card {
+  min-width: 120px;
+  max-width: 120px;
+  background: transparent;
+  border: 2px dashed var(--border2);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--text3);
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+.add-med-card:hover { border-color: var(--accent); color: var(--accent2); background: var(--accent-glow); }
+.add-med-card span { font-size: 24px; line-height: 1; }
+.add-med-card p { font-size: 11px; font-weight: 600; }
+
+/* ─── DIVIDER ─── */
+.divider-bar {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.divider-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.live-dot {
+  width: 6px; height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--green);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ─── PREVIEW AREA ─── */
+.preview-area {
+  background: #c8bead;
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(180,165,140,0.4) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(200,180,155,0.3) 0%, transparent 40%);
+  padding: 40px 28px 60px;
+  display: flex;
+  justify-content: center;
+  min-height: 600px;
+}
+
+/* ─── PRESCRIPTION PAPER ─── */
+.rx-paper {
+  width: 720px;
+  background: var(--paper);
+  position: relative;
+  padding: 0 52px 75px 52px;
+  box-shadow:
+    0 2px 4px rgba(0,0,0,0.06),
+    0 8px 24px rgba(0,0,0,0.14),
+    0 20px 50px rgba(0,0,0,0.12),
+    inset 0 0 0 1px rgba(0,0,0,0.04);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+/* Ruled lines */
+.rx-paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  top: 220px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent, transparent 31px,
+    rgba(100,140,200,0.06) 31px, rgba(100,140,200,0.06) 32px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Left margin line */
+.rx-paper .margin-line {
+  position: absolute;
+  left: 80px; top: 0; bottom: 0;
+  width: 1px;
+  background: rgba(220,150,150,0.25);
+  z-index: 1;
+}
+
+.watermark {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotate(-38deg);
+  font-family: Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  color: rgba(200, 40, 40, 0.14);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 100;
+  text-align: center;
+  line-height: 1.5;
+  letter-spacing: 1px;
+  border: 4px solid rgba(200, 40, 40, 0.1);
+  padding: 14px 26px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.rx-content { position: relative; z-index: 2; }
+
+/* Top accent bar */
+.rx-topbar {
+  height: 7px;
+  background: linear-gradient(90deg, #1a4a8a, #3a6fd4, #1a4a8a);
+  margin: 0 -52px 26px -52px;
+}
+
+/* Doctor header */
+.rx-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1.5px solid #d0c8b8;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+
+.rx-doctor-name {
+  font-family: 'Dancing Script', cursive;
+  font-size: 28px;
+  font-weight: 700;
+  color: #12306e;
+  letter-spacing: 0.3px;
+}
+.rx-doctor-qual {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  color: #2a5aaa;
+  margin-top: 3px;
+}
+.rx-doctor-reg {
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  color: #888;
+  margin-top: 4px;
+}
+
+.rx-clinic-block { text-align: right; font-family: Arial, sans-serif; }
+.rx-clinic-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #1a3a6e;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+.rx-clinic-addr {
+  font-size: 10px;
+  color: #777;
+  margin-top: 3px;
+  line-height: 1.6;
+}
+
+/* Patient fields */
+.rx-patient {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 24px;
+  margin-bottom: 20px;
+}
+
+.rx-field { display: flex; align-items: baseline; gap: 6px; }
+.rx-label {
+  font-family: Arial, sans-serif;
+  font-size: 9.5px;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  min-width: 46px;
+  flex-shrink: 0;
+}
+.rx-val {
+  border-bottom: 1px solid #ccc;
+  flex: 1;
+  padding-bottom: 2px;
+  color: #1a1a3e;
+  font-family: 'Caveat', cursive;
+  font-size: 17px;
+  line-height: 1;
+  min-height: 20px;
+}
+
+/* Rx symbol + body */
+.rx-symbol-wrap { display: flex; align-items: flex-start; gap: 14px; }
+
+.rx-symbol {
+  font-family: 'Times New Roman', serif;
+  font-size: 56px;
+  color: #1a3a6e;
+  line-height: 1;
+  font-style: italic;
+  font-weight: bold;
+  flex-shrink: 0;
+  margin-top: -4px;
+}
+
+.rx-meds { flex: 1; margin-bottom: 16px; }
+
+.rx-med-block { margin-bottom: 4px; }
+.rx-med-name {
+  font-family: 'Caveat', cursive;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0d0d50;
+  line-height: 1.85;
+}
+.rx-med-sig {
+  font-family: 'Caveat', cursive;
+  font-size: 16px;
+  color: #333;
+  margin-left: 22px;
+  line-height: 1.7;
+}
+.rx-med-note {
+  font-family: 'Caveat', cursive;
+  font-size: 14px;
+  color: #777;
+  font-style: italic;
+  margin-left: 22px;
+  line-height: 1.65;
+}
+.rx-med-divider {
+  border: none;
+  border-top: 1px dashed #ddd;
+  margin: 8px 0;
+}
+
+/* Advice */
+.rx-advice {
+  margin-left: 70px;
+  margin-top: 10px;
+  border-top: 1px solid #e8e4da;
+  padding-top: 10px;
+}
+.rx-advice-label {
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  text-transform: uppercase;
+  color: #aaa;
+  letter-spacing: 0.7px;
+  margin-bottom: 4px;
+}
+.rx-advice-text {
+  font-family: 'Caveat', cursive;
+  font-size: 16px;
+  color: #444;
+  line-height: 1.85;
+  white-space: pre-wrap;
+}
+
+/* Bottom */
+.rx-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 44px;
+  border-top: 1px solid #d5d0c0;
+  padding-top: 18px;
+}
+
+.stamp {
+  width: 155px; height: 118px;
+  border: 3px solid rgba(26,74,138,0.45);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  transform: rotate(-3.5deg);
+  opacity: 0.65;
+}
+.stamp-inner {
+  border: 1.5px solid rgba(26,74,138,0.35);
+  border-radius: 5px;
+  width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  gap: 3px;
+}
+.stamp-name {
+  font-family: Arial, sans-serif;
+  font-size: 8.5px;
+  font-weight: 800;
+  color: #1a4a8a;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+}
+.stamp-clinic {
+  font-family: Arial, sans-serif;
+  font-size: 7.5px;
+  color: #2a5aaa;
+  text-align: center;
+  line-height: 1.45;
+  margin-top: 3px;
+}
+
+.sig-block { text-align: right; }
+.sig-hint {
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  color: #aaa;
+  margin-bottom: 5px;
+}
+.sig-name {
+  font-family: 'Dancing Script', cursive;
+  font-size: 36px;
+  color: #1c1c6e;
+  display: block;
+  transform: rotate(-2deg);
+  transform-origin: right center;
+  margin-bottom: 2px;
+}
+.sig-line {
+  border-top: 1px solid #aaa;
+  width: 200px;
+  margin-left: auto;
+  margin-top: 5px;
+}
+.sig-print {
+  font-family: Arial, sans-serif;
+  font-size: 8.5px;
+  color: #666;
+  text-align: right;
+  margin-top: 4px;
+  letter-spacing: 0.2px;
+}
+
+/* Footer disclaimer */
+.rx-footer {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(200,40,40,0.06);
+  border-top: 1px solid rgba(200,40,40,0.16);
+  font-family: Arial, sans-serif;
+  font-size: 8.5px;
+  text-align: center;
+  color: rgba(180,30,30,0.6);
+  padding: 5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 700;
+  z-index: 10;
+  user-select: none;
+}
+
+/* ─── PRINT ─── */
+@media print {
+  body { background: white; }
+  .topbar, .editor-area, .divider-bar { display: none; }
+  .preview-area { background: white; padding: 0; }
+  .rx-paper { box-shadow: none; margin: 0 auto; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-brand">
+    <div class="topbar-icon">📋</div>
+    <div class="topbar-title">Prescription Builder</div>
+    <span class="topbar-badge">Sample Only – Not for Medical Use</span>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn btn-ghost" onclick="resetAll()">↺ Reset</button>
+    <button class="btn btn-primary" onclick="window.print()">🖨 Print / PDF</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- ══ EDITOR ══ -->
+  <div class="editor-area">
+    <div class="editor-header">
+      <div class="editor-header-left">
+        <span class="section-pill">✏️ Editor</span>
+        <span class="editor-hint">Changes reflect instantly in the preview below</span>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <div class="tab active" data-tab="doctor">🩺 Doctor</div>
+      <div class="tab" data-tab="clinic">🏥 Clinic</div>
+      <div class="tab" data-tab="patient">👤 Patient</div>
+      <div class="tab" data-tab="medicines">💊 Medicines</div>
+      <div class="tab" data-tab="advice">📝 Advice</div>
+    </div>
+
+    <!-- Doctor Tab -->
+    <div class="tab-panel active" id="tab-doctor">
+      <div class="fields-grid cols-3">
+        <div class="field field-span2">
+          <label>Doctor Full Name</label>
+          <input id="in-doctor-name" type="text" value="Dr. Jonathan H. Mercer" placeholder="Dr. Full Name">
+        </div>
+        <div class="field">
+          <label>Qualifications</label>
+          <input id="in-doctor-qual" type="text" value="MBBS, MD (Internal Medicine), FACP" placeholder="MBBS, MD...">
+        </div>
+        <div class="field field-span3">
+          <label>Registration / License Number</label>
+          <input id="in-doctor-reg" type="text" value="Reg. No.: MCI-12345/FICTIONAL · Lic. No.: FIC-98765" placeholder="Reg. No.: ...">
+        </div>
+      </div>
+    </div>
+
+    <!-- Clinic Tab -->
+    <div class="tab-panel" id="tab-clinic">
+      <div class="fields-grid cols-4">
+        <div class="field field-span2">
+          <label>Clinic / Hospital Name</label>
+          <input id="in-clinic-name" type="text" value="Meridian Health Clinic" placeholder="Clinic Name">
+        </div>
+        <div class="field field-span2">
+          <label>Address Line 1</label>
+          <input id="in-clinic-addr1" type="text" value="742 Evergreen Plaza, Suite 3B" placeholder="Street Address">
+        </div>
+        <div class="field field-span2">
+          <label>Address Line 2</label>
+          <input id="in-clinic-addr2" type="text" value="Springfield, ST 00000 (Fictional)" placeholder="City, State, ZIP">
+        </div>
+        <div class="field">
+          <label>Phone</label>
+          <input id="in-clinic-phone" type="text" value="(555) 000-0000" placeholder="(555) 000-0000">
+        </div>
+      </div>
+    </div>
+
+    <!-- Patient Tab -->
+    <div class="tab-panel" id="tab-patient">
+      <div class="fields-grid cols-4">
+        <div class="field field-span2">
+          <label>Patient Full Name</label>
+          <input id="in-patient-name" type="text" value="Emily Rose Thornton" placeholder="Patient Name">
+        </div>
+        <div class="field">
+          <label>Date</label>
+          <input id="in-date" type="date" value="2026-02-28">
+        </div>
+        <div class="field">
+          <label>Age / Sex</label>
+          <input id="in-age-sex" type="text" value="34 yrs / Female" placeholder="34 yrs / F">
+        </div>
+        <div class="field">
+          <label>Weight / BP</label>
+          <input id="in-wt-bp" type="text" value="62 kg / 118/76 mmHg" placeholder="60 kg / 120/80">
+        </div>
+        <div class="field field-span3">
+          <label>Diagnosis (Dx)</label>
+          <input id="in-dx" type="text" value="Acute Pharyngitis with mild Sinusitis (Fictional)" placeholder="Diagnosis...">
+        </div>
+      </div>
+    </div>
+
+    <!-- Medicines Tab -->
+    <div class="tab-panel" id="tab-medicines">
+      <div class="meds-row" id="meds-row"></div>
+    </div>
+
+    <!-- Advice Tab -->
+    <div class="tab-panel" id="tab-advice">
+      <div class="fields-grid" style="grid-template-columns: 1fr;">
+        <div class="field">
+          <label>General Advice / Follow-up Instructions</label>
+          <textarea id="in-advice" rows="4" placeholder="Plenty of fluids, rest, follow-up...">Plenty of fluids & rest. Avoid cold beverages.
+F/U in 7 days or sooner if fever > 101°F persists.</textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ DIVIDER ══ -->
+  <div class="divider-bar">
+    <div class="divider-label">
+      <div class="live-dot"></div>
+      Live Preview
+    </div>
+    <div style="font-size:10px; color: var(--text3);">This is a fictional sample document for demonstration only</div>
+  </div>
+
+  <!-- ══ PREVIEW ══ -->
+  <div class="preview-area">
+    <div class="rx-paper" id="rx-paper">
+      <div class="margin-line"></div>
+      <div class="watermark">SAMPLE PRESCRIPTION<br>NOT FOR MEDICAL USE</div>
+
+      <div class="rx-content">
+        <div class="rx-topbar"></div>
+
+        <!-- Header -->
+        <div class="rx-header">
+          <div>
+            <div class="rx-doctor-name" id="out-doctor-name">Dr. Jonathan H. Mercer</div>
+            <div class="rx-doctor-qual" id="out-doctor-qual">MBBS, MD (Internal Medicine), FACP</div>
+            <div class="rx-doctor-reg" id="out-doctor-reg">Reg. No.: MCI-12345/FICTIONAL · Lic. No.: FIC-98765</div>
+          </div>
+          <div class="rx-clinic-block">
+            <div class="rx-clinic-name" id="out-clinic-name">Meridian Health Clinic</div>
+            <div class="rx-clinic-addr">
+              <span id="out-clinic-addr1">742 Evergreen Plaza, Suite 3B</span><br>
+              <span id="out-clinic-addr2">Springfield, ST 00000 (Fictional)</span><br>
+              Ph: <span id="out-clinic-phone">(555) 000-0000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Patient -->
+        <div class="rx-patient">
+          <div class="rx-field">
+            <span class="rx-label">Pt. Name</span>
+            <span class="rx-val" id="out-patient-name">Emily Rose Thornton</span>
+          </div>
+          <div class="rx-field">
+            <span class="rx-label">Date</span>
+            <span class="rx-val" id="out-date">February 28, 2026</span>
+          </div>
+          <div class="rx-field">
+            <span class="rx-label">Age / Sex</span>
+            <span class="rx-val" id="out-age-sex">34 yrs / Female</span>
+          </div>
+          <div class="rx-field">
+            <span class="rx-label">Wt / BP</span>
+            <span class="rx-val" id="out-wt-bp">62 kg / 118/76 mmHg</span>
+          </div>
+          <div class="rx-field" style="grid-column: 1 / -1;">
+            <span class="rx-label">Dx</span>
+            <span class="rx-val" id="out-dx">Acute Pharyngitis with mild Sinusitis (Fictional)</span>
+          </div>
+        </div>
+
+        <!-- Rx body -->
+        <div class="rx-symbol-wrap">
+          <div class="rx-symbol">℞</div>
+          <div class="rx-meds" id="rx-meds-out"></div>
+        </div>
+
+        <!-- Advice -->
+        <div class="rx-advice">
+          <div class="rx-advice-label">General Advice</div>
+          <div class="rx-advice-text" id="out-advice">Plenty of fluids &amp; rest. Avoid cold beverages.
+F/U in 7 days or sooner if fever &gt; 101°F persists.</div>
+        </div>
+
+        <!-- Bottom -->
+        <div class="rx-bottom">
+          <div class="stamp">
+            <div class="stamp-inner">
+              <div class="stamp-name" id="out-stamp-name">DR. JONATHAN H. MERCER</div>
+              <div class="stamp-clinic" id="out-stamp-clinic">MERIDIAN HEALTH CLINIC<br>SPRINGFIELD, ST 00000</div>
+              <div class="stamp-clinic" id="out-stamp-phone">Tel: (555) 000-0000</div>
+            </div>
+          </div>
+          <div class="sig-block">
+            <div class="sig-hint">Physician Signature</div>
+            <span class="sig-name" id="out-sig">J. H. Mercer</span>
+            <div class="sig-line"></div>
+            <div class="sig-print" id="out-sig-print">DR. JONATHAN H. MERCER, MD<br>(FICTIONAL — NOT A REAL PHYSICIAN)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rx-footer">⚠ Fictional sample only — Not a real prescription — Not for medical use ⚠</div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+// ── Default medicines ──
+const defaultMeds = [
+  { name: "Amoxicillin 500 mg Caps.", sig: "1 cap PO TID × 7 days (with food)", note: "Disp: #21 · Refill: 0" },
+  { name: "Ibuprofen 400 mg Tab.", sig: "1 tab PO BID PRN pain/fever × 5 days", note: "Disp: #10 · Refill: 0 · After meals" },
+  { name: "Cetirizine HCl 10 mg Tab.", sig: "1 tab PO QHS × 10 days", note: "Disp: #10 · Refill: 1" },
+  { name: "Saline Nasal Spray 0.9%", sig: "2 sprays each nostril BID–TID PRN", note: "Disp: 1 bottle · OTC" },
+];
+
+let meds = JSON.parse(JSON.stringify(defaultMeds));
+
+// ── Tabs ──
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+  });
+});
+
+// ── Simple field bindings ──
+function bindField(inId, outId, transform) {
+  const inp = document.getElementById(inId);
+  if (!inp) return;
+  inp.addEventListener('input', () => {
+    const val = transform ? transform(inp.value) : inp.value;
+    const out = document.getElementById(outId);
+    if (out) out.textContent = val;
+    if (['in-doctor-name','in-clinic-name','in-clinic-addr2','in-clinic-phone','in-doctor-reg'].includes(inId)) updateStamp();
+  });
+}
+
+function formatDate(val) {
+  if (!val) return '';
+  const [y, m, d] = val.split('-');
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  return `${months[parseInt(m)-1]} ${parseInt(d)}, ${y}`;
+}
+
+bindField('in-doctor-name', 'out-doctor-name');
+bindField('in-doctor-qual', 'out-doctor-qual');
+bindField('in-doctor-reg', 'out-doctor-reg');
+bindField('in-clinic-name', 'out-clinic-name');
+bindField('in-clinic-addr1', 'out-clinic-addr1');
+bindField('in-clinic-addr2', 'out-clinic-addr2');
+bindField('in-clinic-phone', 'out-clinic-phone');
+bindField('in-patient-name', 'out-patient-name');
+bindField('in-age-sex', 'out-age-sex');
+bindField('in-wt-bp', 'out-wt-bp');
+bindField('in-dx', 'out-dx');
+
+document.getElementById('in-date').addEventListener('input', function() {
+  document.getElementById('out-date').textContent = formatDate(this.value);
+});
+
+document.getElementById('in-advice').addEventListener('input', function() {
+  document.getElementById('out-advice').textContent = this.value;
+});
+
+// ── Stamp ──
+function updateStamp() {
+  const dname = document.getElementById('in-doctor-name').value;
+  const cname = document.getElementById('in-clinic-name').value;
+  const addr2 = document.getElementById('in-clinic-addr2').value;
+  const phone = document.getElementById('in-clinic-phone').value;
+
+  document.getElementById('out-stamp-name').textContent = dname.toUpperCase();
+  document.getElementById('out-stamp-clinic').innerHTML = cname.toUpperCase() + '<br>' + addr2.toUpperCase();
+  document.getElementById('out-stamp-phone').textContent = 'Tel: ' + phone;
+
+  // Auto signature from name
+  const clean = dname.replace(/^Dr\.?\s*/i, '').trim();
+  const parts = clean.split(' ');
+  let sig = '';
+  parts.forEach((p, i) => {
+    if (i < parts.length - 1) sig += p[0] + '. ';
+    else sig += p;
+  });
+  document.getElementById('out-sig').textContent = sig || dname;
+  document.getElementById('out-sig-print').innerHTML = dname.toUpperCase() + '<br>(FICTIONAL — NOT A REAL PHYSICIAN)';
+}
+
+// ── Medicines ──
+const numerals = ['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩'];
+
+function renderMedCards() {
+  const row = document.getElementById('meds-row');
+  row.innerHTML = '';
+  meds.forEach((med, idx) => {
+    const card = document.createElement('div');
+    card.className = 'med-card';
+    card.innerHTML = `
+      <div class="med-card-num">
+        <span>Medicine ${idx + 1}</span>
+        ${idx > 0 ? `<button class="remove-btn" onclick="removeMed(${idx})">×</button>` : ''}
+      </div>
+      <div class="field">
+        <label>Drug Name & Strength</label>
+        <input type="text" value="${med.name}" placeholder="e.g. Amoxicillin 500mg" oninput="updateMed(${idx},'name',this.value)">
+      </div>
+      <div class="field">
+        <label>Sig (Instructions)</label>
+        <input type="text" value="${med.sig}" placeholder="1 tab PO TID × 7d" oninput="updateMed(${idx},'sig',this.value)">
+      </div>
+      <div class="field">
+        <label>Disp / Refill Note</label>
+        <input type="text" value="${med.note}" placeholder="Disp: #21 · Refill: 0" oninput="updateMed(${idx},'note',this.value)">
+      </div>
+    `;
+    row.appendChild(card);
+  });
+
+  // Add button card
+  const addCard = document.createElement('div');
+  addCard.className = 'add-med-card';
+  addCard.innerHTML = '<span>＋</span><p>Add Medicine</p>';
+  addCard.onclick = () => {
+    meds.push({ name: '', sig: '', note: '' });
+    renderMedCards();
+    renderRxMeds();
+    setTimeout(() => {
+      const cards = document.querySelectorAll('.med-card');
+      cards[cards.length - 1].querySelector('input').focus();
+    }, 50);
+  };
+  row.appendChild(addCard);
+}
+
+function updateMed(idx, key, val) {
+  meds[idx][key] = val;
+  renderRxMeds();
+}
+
+function removeMed(idx) {
+  meds.splice(idx, 1);
+  renderMedCards();
+  renderRxMeds();
+}
+
+function renderRxMeds() {
+  const out = document.getElementById('rx-meds-out');
+  let html = '';
+  meds.forEach((med, idx) => {
+    if (idx > 0) html += '<hr class="rx-med-divider">';
+    html += `<div class="rx-med-block">`;
+    html += `<div class="rx-med-name">${numerals[idx] || (idx+1+'.')} ${med.name || '<em style="color:#ccc;font-style:italic;font-size:15px">Drug name...</em>'}</div>`;
+    if (med.sig) html += `<div class="rx-med-sig">Sig: ${med.sig}</div>`;
+    if (med.note) html += `<div class="rx-med-note">${med.note}</div>`;
+    html += `</div>`;
+  });
+  out.innerHTML = html;
+}
+
+// ── Reset ──
+function resetAll() {
+  meds = JSON.parse(JSON.stringify(defaultMeds));
+  document.getElementById('in-doctor-name').value = 'Dr. Jonathan H. Mercer';
+  document.getElementById('in-doctor-qual').value = 'MBBS, MD (Internal Medicine), FACP';
+  document.getElementById('in-doctor-reg').value = 'Reg. No.: MCI-12345/FICTIONAL · Lic. No.: FIC-98765';
+  document.getElementById('in-clinic-name').value = 'Meridian Health Clinic';
+  document.getElementById('in-clinic-addr1').value = '742 Evergreen Plaza, Suite 3B';
+  document.getElementById('in-clinic-addr2').value = 'Springfield, ST 00000 (Fictional)';
+  document.getElementById('in-clinic-phone').value = '(555) 000-0000';
+  document.getElementById('in-patient-name').value = 'Emily Rose Thornton';
+  document.getElementById('in-date').value = '2026-02-28';
+  document.getElementById('in-age-sex').value = '34 yrs / Female';
+  document.getElementById('in-wt-bp').value = '62 kg / 118/76 mmHg';
+  document.getElementById('in-dx').value = 'Acute Pharyngitis with mild Sinusitis (Fictional)';
+  document.getElementById('in-advice').value = 'Plenty of fluids & rest. Avoid cold beverages.\nF/U in 7 days or sooner if fever > 101°F persists.';
+
+  // Re-sync all outputs
+  ['doctor-name','doctor-qual','doctor-reg','clinic-name','clinic-addr1','clinic-addr2','clinic-phone','patient-name','age-sex','wt-bp','dx'].forEach(k => {
+    const inp = document.getElementById('in-' + k);
+    const out = document.getElementById('out-' + k);
+    if (inp && out) out.textContent = inp.value;
+  });
+  document.getElementById('out-date').textContent = 'February 28, 2026';
+  document.getElementById('out-advice').textContent = document.getElementById('in-advice').value;
+  updateStamp();
+  renderMedCards();
+  renderRxMeds();
+}
+
+// ── Init ──
+renderMedCards();
+renderRxMeds();
+</script>
+</body>
+</html>
